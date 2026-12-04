@@ -1,5 +1,5 @@
 import { LINKS } from "./links"
-import { PROJECTS, repoUrl } from "./projects"
+import { PROJECTS, repoLinks } from "./projects"
 import { SKILL_GROUPS, skillText } from "./skills"
 import { techLabel } from "./tech-icons"
 import { translations } from "./translations"
@@ -15,7 +15,7 @@ function buildProfile() {
       `  Descrição: ${pt[p.desc]}`,
       `  Curiosidade: ${pt[p.curiosity]}`,
       `  Tecnologias: ${p.tech.join(", ")}`,
-      `  Repositório: ${repoUrl(p) ?? "código privado (projeto de cliente)"}`,
+      `  Repositório: ${repoLinks(p).map((r) => `${pt[r.label]}: ${r.url}`).join(" | ") || "código privado (projeto de cliente)"}`,
       p.demo ? `  Demo online: ${p.demo}` : null,
     ]
       .filter(Boolean)

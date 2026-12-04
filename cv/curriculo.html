@@ -77,7 +77,7 @@
   .feature li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.4mm; height: 1.4mm; background: var(--gold); transform: rotate(45deg); }
   .feature li strong { color: #f0ece4; font-weight: 600; }
 
-  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 6mm; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4mm 6mm; }
   .projects .item + .item { margin-top: 0; }
   .projects p { margin-top: 1mm; }
 </style>
@@ -117,7 +117,7 @@
         <div class="rule"></div>
         <div class="tags">
           <span>TypeScript</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>NestJS</span>
-          <span>Tailwind CSS</span><span>Python</span><span>Java</span><span>SQL</span><span>PostgreSQL</span><span>Prisma</span>
+          <span>Tailwind CSS</span><span>Python</span><span>FastAPI</span><span>Java</span><span>SQL</span><span>PostgreSQL</span><span>Prisma</span>
           <span>MongoDB</span><span>Three.js</span><span>Git</span><span>GitHub Actions</span><span>APIs REST e SOAP</span><span>XML / XSD</span>
         </div>
       </section>
@@ -139,7 +139,7 @@
       <section>
         <h2>Sobre mim</h2>
         <div class="rule"></div>
-        <p>Desenvolvedor Full Stack em Recife, com experiência desde 2021 em sistemas web, APIs RESTful e bancos de dados. Hoje desenvolvo sistemas sob medida para empresas: lojas online, painéis de gestão, integração com ERP e emissão de notas fiscais integrada à SEFAZ, do banco de dados ao deploy.</p>
+        <p>Desenvolvedor Full Stack em Recife, com experiência desde 2021 em sistemas web, APIs RESTful e bancos de dados. Hoje desenvolvo sistemas sob medida para empresas: lojas online, painéis de gestão, integração com ERP e notas fiscais na SEFAZ. 2º lugar no hackathon da BBTS (2026), responsável pelo back-end.</p>
       </section>
 
       <section>
@@ -148,15 +148,15 @@
         <div class="feature">
           <span class="badge">Em produção · 2026</span>
           <h3>GranDiesel · Loja de peças, gestão e notas fiscais</h3>
-          <p>Sistema completo para empresa de linha pesada, pneumática e socorro mecânico (PE).</p>
+          <p>Sistema para empresa de linha pesada, pneumática e socorro mecânico (PE).</p>
           <ul>
             <li><strong>Loja e orçamentos:</strong> catálogo de peças com pedido de orçamento pelo WhatsApp e login por código enviado ao e-mail.</li>
-            <li><strong>Painel administrativo:</strong> produtos, clientes, ordens de serviço, financeiro com cobranças e acesso de funcionários.</li>
-            <li><strong>Integração com ERP:</strong> catálogo e ordens de serviço sincronizados com o Map-OS pela API REST.</li>
+            <li><strong>Painel e ERP:</strong> produtos, clientes, financeiro, funcionários e ordens de serviço sincronizadas com o Map-OS pela API REST.</li>
             <li><strong>Notas fiscais sem API paga:</strong> NFS-e e NF-e modelo 55 emitidas direto na SEFAZ-PE: XML 4.00, assinatura digital com certificado A1, SOAP com TLS mútuo, DANFE em PDF, cancelamento e inutilização.</li>
+            <li><strong>Retorno de conserto e MDF-e:</strong> NF-e de retorno gerada da nota de remessa do cliente e manifesto de carga da coleta e da entrega, com DAMDFE.</li>
             <li><strong>Automação:</strong> a cada 15 min o site busca na SEFAZ as notas recebidas e dá ciência automática (GitHub Actions + cron).</li>
-            <li><strong>Cobrança da oficina:</strong> boleto via Asaas, botão "Faturar" (nota + boleto de uma vez), e-mail automático de OS pronta e indicadores da oficina no painel.</li>
-            <li><strong>Experiência 3D e SEO:</strong> caminhão interativo na home (three.js, modelado no Blender) que vira foto no celular e em conexão lenta; SEO local com schema.org, sitemap e Open Graph.</li>
+            <li><strong>Cobrança da oficina:</strong> boleto via Asaas, botão "Faturar" (nota + boleto), aviso de OS pronta por e-mail e indicadores no painel.</li>
+            <li><strong>Experiência 3D e SEO:</strong> caminhão interativo na home (three.js e Blender) e SEO local com schema.org, sitemap e Open Graph.</li>
           </ul>
           <p class="stack">Next.js 16 · React 19 · TypeScript · Prisma · PostgreSQL (Neon) · Tailwind · three.js · Netlify · testes com validação nos XSD oficiais</p>
           <p class="links"><a href="https://grandieselbr.netlify.app">grandieselbr.netlify.app</a></p>
@@ -202,11 +202,33 @@
     <p class="role">OUTROS PROJETOS E FORMAÇÃO</p>
   </div>
 
-  <main style="padding: 7mm 11mm;">
+  <main style="padding: 5.5mm 11mm;">
+    <section>
+      <h2>Hackathon</h2>
+      <div class="rule"></div>
+      <div class="feature">
+        <h3>Zero Click · IA para normas da empresa <span class="badge" style="margin: 0 0 0 2mm;">2º lugar · Hackathon BBTS · 2026</span></h3>
+        <p>Copiloto que responde dúvidas sobre normas internas citando documento, item e versão. Projeto em equipe no hackathon da BBTS (BB Tecnologia e Serviços), em que fui responsável pelo back-end.</p>
+        <ul>
+          <li><strong>API em FastAPI:</strong> busca filtrada pelo setor e pela habilitação de cada pessoa, com a fonte citada nas respostas.</li>
+          <li><strong>Regras em código, não na IA:</strong> calculadoras de prazos e alçadas, com banco de 33 perguntas com gabarito.</li>
+          <li><strong>Segurança e LGPD:</strong> triagem de sigilo dos arquivos enviados e trilha de auditoria no PostgreSQL.</li>
+        </ul>
+        <p class="stack">Python · FastAPI · PostgreSQL (Neon) · pytest · GitHub Actions · front-end em Next.js</p>
+        <p class="links"><a href="https://github.com/jvictorgp19-rgb/hacka-back">github.com/jvictorgp19-rgb/hacka-back</a> · <a href="https://github.com/jvictorgp19-rgb/hacka-front">github.com/jvictorgp19-rgb/hacka-front</a></p>
+      </div>
+    </section>
+
     <section>
       <h2>Outros projetos</h2>
       <div class="rule"></div>
       <div class="projects">
+        <div class="item">
+          <h3>Lunar Expedition · Pouso na Lua em 3D</h3>
+          <p>Projeto do NASA Space Apps 2026: compara locais de pouso em uma Lua 3D com dados da NASA, com luz do Sol, comunicação com a Terra e rotas do rover.</p>
+          <p class="stack">Next.js · TypeScript · three.js · Web Workers</p>
+          <p class="links"><a href="https://lunar-expedition.vercel.app">lunar-expedition.vercel.app</a> · <a href="https://github.com/namelesman/Lunar_Expedition">código</a></p>
+        </div>
         <div class="item">
           <h3>Use Bro · Loja de moda masculina</h3>
           <p>Catálogo com carrinho que fecha o pedido no WhatsApp e mini-ERP: produtos com importação por CSV, pedidos, clientes e gráfico de vendas.</p>
@@ -215,25 +237,31 @@
         </div>
         <div class="item">
           <h3>Glaydstone Daniel Advocacia</h3>
-          <p>Landing page de escritório de advocacia trabalhista e previdenciária: áreas de atuação, depoimentos e contato pelo WhatsApp, com animações em Framer Motion.</p>
+          <p>Site de advocacia trabalhista e previdenciária com contato pelo WhatsApp e página de BPC/LOAS para campanhas no Google Ads.</p>
           <p class="stack">Next.js · TypeScript · Framer Motion · Tailwind</p>
-          <p class="links"><a href="https://glaydstone-next.vercel.app">glaydstone-next.vercel.app</a></p>
+          <p class="links"><a href="https://www.gdadvocacias.com.br">gdadvocacias.com.br</a></p>
         </div>
         <div class="item">
           <h3>J.A.R.V.I.S · Assistente de voz com IA</h3>
-          <p>Assistente de voz em tempo real com Gemini Realtime e LiveKit. Lembra fatos entre sessões (Mem0) e executa tarefas no PC: navega e clica em sites, pesquisa na web, abre projetos e cria arquivos.</p>
+          <p>Assistente de voz em tempo real (Gemini Realtime e LiveKit) com memória entre sessões (Mem0), que navega em sites, abre projetos e cria arquivos no PC.</p>
           <p class="stack">Python · Next.js · TypeScript</p>
           <p class="links"><a href="https://github.com/namelesman/J.A.R.V.I.S-Frontend">github.com/namelesman/J.A.R.V.I.S-Frontend</a></p>
         </div>
         <div class="item">
+          <h3>LinkedIn Manager</h3>
+          <p>Rascunhos de posts com o Claude, aprovados por mim e publicados pela API oficial do LinkedIn.</p>
+          <p class="stack">Next.js · TypeScript · Prisma · PostgreSQL (Neon) · OAuth 2.0</p>
+          <p class="links"><a href="https://github.com/namelesman/linkedin-manager">github.com/namelesman/linkedin-manager</a></p>
+        </div>
+        <div class="item">
           <h3>VagasIA · Candidatura automática</h3>
-          <p>Automação que usa o Gemini Vision para ler vagas a partir de imagens, extrai os dados, gera cartas de apresentação personalizadas e envia pelo Gmail, no idioma da vaga.</p>
+          <p>Lê prints de vagas com o Gemini Vision, escreve a carta no idioma da vaga e envia pelo Gmail.</p>
           <p class="stack">Python · Google Gemini</p>
           <p class="links"><a href="https://github.com/namelesman/VagasIA">github.com/namelesman/VagasIA</a></p>
         </div>
         <div class="item">
           <h3>Mapa Comercial Recife</h3>
-          <p>App desktop para Windows com mapa interativo de Recife e pontos comerciais do OpenStreetMap, com cache local das consultas à Overpass API.</p>
+          <p>App desktop com mapa interativo de Recife e pontos comerciais do OpenStreetMap, com cache local.</p>
           <p class="stack">Python · CustomTkinter · TkinterMapView</p>
           <p class="links"><a href="https://github.com/namelesman/MapaRecifeApp">github.com/namelesman/MapaRecifeApp</a></p>
         </div>
@@ -245,7 +273,7 @@
         </div>
         <div class="item">
           <h3>Pacman JS</h3>
-          <p>Clone completo do Pac-Man em JavaScript e HTML5 Canvas, com a IA dos fantasmas (Blinky, Pinky, Inky e Clyde) imitando o arcade original.</p>
+          <p>Clone do Pac-Man em que os fantasmas acham o caminho pelo labirinto com busca em largura (BFS).</p>
           <p class="stack">JavaScript · HTML5 Canvas · CSS</p>
           <p class="links"><a href="https://github.com/namelesman/Pacman-Game">github.com/namelesman/Pacman-Game</a></p>
         </div>
@@ -261,11 +289,12 @@
     <section>
       <h2>Educação</h2>
       <div class="rule"></div>
+      <div class="projects">
       <div class="item">
-        <h3>Bacharelado em Ciência da Computação | <span class="date">2021 - atual</span></h3>
-        <p class="where">Faculdade de Boa Viagem, Pernambuco, Brasil</p>
+        <h3>Ciência da Computação | <span class="date">2021 - atual</span></h3>
+        <p class="where">Bacharelado, Faculdade de Boa Viagem (PE)</p>
         <ul>
-          <li>Cursando o 7º período, com concentração em segurança de sistemas e desenvolvimento web.</li>
+          <li>Cursando o 7º período, com foco em segurança de sistemas e desenvolvimento web.</li>
         </ul>
       </div>
       <div class="item">
@@ -274,6 +303,7 @@
         <ul>
           <li>Programação em Python, HTML, CSS e JavaScript, entre outros, com projeto final de aplicação.</li>
         </ul>
+      </div>
       </div>
     </section>
   </main>

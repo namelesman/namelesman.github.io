@@ -1351,6 +1351,8 @@ html.light .theme-toggle-track {
   min-width: fit-content;
   margin: 0;
   height: 2.5em;
+  /* em, como o resto da janela: o rem do .btn encolhe com a tela e some no celular */
+  font-size: 0.96em;
 }
 
 .closePopover {
