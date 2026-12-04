@@ -15,7 +15,7 @@ export const translations = {
     job2Title: "Back-end Developer",
     job2Desc: "Software development project, creating a customer and employee management system using NestJS, React, Node.js, and MongoDB.",
     job3Title: "Freelance Full Stack Developer",
-    job3Desc: "Custom systems for companies: online stores with an admin panel, ERP integration (Map-OS) and electronic invoice issuing (NFS-e and NF-e) straight to the tax authority. Clients: GranDiesel, Use Bro and Glaydstone Daniel Advocacia.",
+    job3Desc: "Custom systems for companies: online stores with an admin panel, ERP integration (Map-OS) and electronic invoice issuing (NFS-e, repair-return NF-e and MDF-e) straight to the tax authority. Clients: GranDiesel, Use Bro and Glaydstone Daniel Advocacia.",
     education: "Education",
     edu1Title: "Faculdade de Boa Viagem",
     edu1Desc: "This is the college where I am pursuing my Bachelor's in Computer Science, currently in my 7th semester, looking for new experiences.",
@@ -40,6 +40,8 @@ export const translations = {
     techUsed: "Tech Used:",
     project1Desc: "Personal AI assistant with real-time voice integration. Capable of automating tasks on Windows, managing files, controlling peripherals, and browsing the web autonomously via voice commands.",
     sourceCode: "Source Code",
+    backendCode: "Back-End Code",
+    frontendCode: "Front-End Code",
     livePreview: "Live Preview",
     privateCode: "Private code (client project)",
     project2Desc: "I made this demo just to see how powerful CSS 3D is, and got carried away... I was also curious to see if CSS works for making games (spoiler alert: not really).",
@@ -86,8 +88,26 @@ export const translations = {
     // Project - GranDiesel
     grandieselName: "GranDiesel - Parts Store & Invoicing",
     grandieselTag: "Main Project",
-    grandieselDesc: "A complete system for a heavy-vehicle and pneumatic parts company: parts catalog with quotes via WhatsApp and email-code login, an admin panel (products, customers, orders, finance, employees), Map-OS ERP integration, and electronic invoices (NFS-e and NF-e model 55) issued directly to the tax authority with an A1 digital certificate, XML signing and a PDF DANFE. Billing for the workshop: Asaas bank slips, a \"Bill\" button that issues the invoice and the slip in one step, an automatic email when the service order is ready and dashboard metrics (orders in progress, ready but not billed, average service time). The home page has an interactive 3D truck (three.js, modeled in Blender) that turns into a photo on phones and slow connections, plus local SEO with schema.org data, a sitemap and a share image.",
+    grandieselDesc: "A complete system for a heavy-vehicle and pneumatic parts company: parts catalog with quotes via WhatsApp and email-code login, an admin panel (products, customers, orders, finance, employees), Map-OS ERP integration, and electronic invoices (NFS-e and NF-e model 55) issued directly to the tax authority with an A1 digital certificate, XML signing and a PDF DANFE. It issues the repair-return NF-e from the invoice the customer sent and the MDF-e (cargo manifest) for picking up and delivering the parts, with closing, cancellation, driver changes and a PDF DAMDFE. Invoices already carry the IBS and CBS codes from the Brazilian tax reform. Billing for the workshop: Asaas bank slips, a \"Bill\" button that issues the invoice and the slip in one step, an automatic email when the service order is ready and dashboard metrics (orders in progress, ready but not billed, average service time). The home page has an interactive 3D truck (three.js, modeled in Blender) that turns into a photo on phones and slow connections, plus local SEO with schema.org data, a sitemap and a share image.",
     grandieselCuriosity: "Repair-return invoices arrive by themselves: every 15 minutes the site downloads the notes issued against the company from the tax authority, and every generated XML is validated against the official XSD schemas in the tests.",
+
+    // Project - Zero Click
+    zeroclickName: "Zero Click - AI for Company Rules",
+    zeroclickTag: "2nd place · BBTS Hackathon",
+    zeroclickDesc: "2nd place at the BBTS (BB Tecnologia e Serviços) hackathon in November 2026, built as a team. Zero Click (Raiz IQ) is a copilot that answers questions about a company's internal rules, such as vacation, innovation and contracts, always citing the document, item and version. I was responsible for the back-end: a Python and FastAPI API with search filtered by each person's department and clearance, calculators for deadlines and approval limits, triage of uploaded files (confidentiality and owner department), an audit trail on Neon Postgres and an automated test suite.",
+    zeroclickCuriosity: "The AI never does the math: deadlines and approval limits come from calculators written in code. When the documents don't cover the question, it says so instead of making up an answer, and a bank of 33 questions with an answer key checks that.",
+
+    // Project - Lunar Expedition
+    lunarName: "Lunar Expedition - 3D Moon Landing Sites",
+    lunarTag: "NASA Space Apps 2026",
+    lunarDesc: "Web app made for the NASA Space Apps Challenge 2026 to compare lunar landing sites and dates. On a real-time 3D Moon built from NASA LRO data, it shows where the Sun and the Earth are against the real terrain horizon, the power and communication windows for the next 30 days, a sunlight map around the site and rover routes.",
+    lunarCuriosity: "Everything runs in the browser, with no server: the terrain horizon is computed in 720 directions, up to 300 km away, and the results were checked against NASA's JPL Horizons.",
+
+    // Project - LinkedIn Manager
+    linkedinName: "LinkedIn Manager",
+    linkedinTag: "AI & Official API",
+    linkedinDesc: "Personal dashboard to write, approve, schedule and publish LinkedIn posts using only the official API. Claude drafts the post in my tone of voice, I edit and approve it, and GitHub Actions publishes it at the scheduled time. Login via OAuth 2.0/OIDC, encrypted token, and data export and deletion (LGPD).",
+    linkedinCuriosity: "Nothing is published without manual approval, and each post is locked in the database before being sent, so the same post never goes out twice.",
 
     // Project - Use Bro
     usebroName: "Use Bro - Menswear Store",
@@ -98,7 +118,7 @@ export const translations = {
     // Project - Glaydstone
     glaydstoneName: "Glaydstone Daniel Advocacia",
     glaydstoneTag: "Landing Page",
-    glaydstoneDesc: "Landing page for a labor and social security law firm: practice areas, advantages, testimonials and direct contact via WhatsApp, with Framer Motion animations and attention to accessibility (respects reduced motion).",
+    glaydstoneDesc: "Landing page for a labor and social security law firm: practice areas, advantages, testimonials and direct contact via WhatsApp, with Framer Motion animations and attention to accessibility (respects reduced motion). It also has a dedicated BPC/LOAS page for Google Ads campaigns, with conversion tracking and a privacy policy.",
     glaydstoneCuriosity: "The contact buttons use a custom radial reveal effect: on hover, the color spreads from the center like a ripple, built with Framer Motion's useAnimate.",
 
     // Contact
@@ -169,7 +189,7 @@ export const translations = {
     job2Title: "Desenvolvedor Back-end",
     job2Desc: "Projeto de desenvolvimento de software, criando um sistema de gerenciamento de clientes e funcionários, utilizando nestjs, react, node.js e mongodb.",
     job3Title: "Desenvolvedor Full Stack Freelancer",
-    job3Desc: "Sistemas sob medida para empresas: lojas online com painel administrativo, integração com ERP (Map-OS) e emissão de notas fiscais (NFS-e e NF-e) direto na SEFAZ. Clientes: GranDiesel, Use Bro e Glaydstone Daniel Advocacia.",
+    job3Desc: "Sistemas sob medida para empresas: lojas online com painel administrativo, integração com ERP (Map-OS) e emissão de notas fiscais (NFS-e, NF-e de retorno e MDF-e) direto na SEFAZ. Clientes: GranDiesel, Use Bro e Glaydstone Daniel Advocacia.",
     education: "Educação",
     edu1Title: "Faculdade de Boa viagem",
     edu1Desc: "Essa é a faculdade onde faço o bacharelado em Ciência da Computação. Atualmente estou no 7º período, em busca de novas experiências.",
@@ -194,6 +214,8 @@ export const translations = {
     techUsed: "Tecnologias:",
     project1Desc: "Assistente de IA pessoal com integração de voz em tempo real. Capaz de automatizar tarefas no Windows, gerenciar arquivos, controlar periféricos e navegar na web de forma autônoma via comandos de voz.",
     sourceCode: "Código Fonte",
+    backendCode: "Código do Back-End",
+    frontendCode: "Código do Front-End",
     livePreview: "Ver Online",
     privateCode: "Código privado (projeto de cliente)",
     project2Desc: "Fiz esta demo só para ver o quanto o CSS 3D é poderoso, e acabei me empolgando... Também fiquei curioso para ver se CSS serve para fazer jogos (alerta de spoiler: não serve muito).",
@@ -240,8 +262,26 @@ export const translations = {
     // Projeto - GranDiesel
     grandieselName: "GranDiesel - Loja de Peças e Notas Fiscais",
     grandieselTag: "Projeto Principal",
-    grandieselDesc: "Sistema completo para uma empresa de linha pesada e pneumática: catálogo de peças com orçamento pelo WhatsApp e login por código no e-mail, painel administrativo (produtos, clientes, pedidos, financeiro, funcionários), integração com o ERP Map-OS e emissão de notas fiscais (NFS-e e NF-e modelo 55) direto na SEFAZ, com certificado digital A1, assinatura do XML e DANFE em PDF. Cobrança da oficina: boleto via Asaas, botão \"Faturar\" que emite a nota e gera o boleto de uma vez, e-mail automático quando a OS fica pronta e números da oficina no painel (OS em andamento, prontas sem cobrança, tempo médio de serviço). A home tem um caminhão 3D interativo (three.js, modelado no Blender) que vira foto no celular e em conexão lenta, além de SEO local com dados schema.org, sitemap e imagem de compartilhamento.",
+    grandieselDesc: "Sistema completo para uma empresa de linha pesada e pneumática: catálogo de peças com orçamento pelo WhatsApp e login por código no e-mail, painel administrativo (produtos, clientes, pedidos, financeiro, funcionários), integração com o ERP Map-OS e emissão de notas fiscais (NFS-e e NF-e modelo 55) direto na SEFAZ, com certificado digital A1, assinatura do XML e DANFE em PDF. Emite a NF-e de retorno de conserto a partir da nota de remessa do cliente e o MDF-e (manifesto de carga) da coleta e da entrega das peças, com encerramento, cancelamento, inclusão de condutor e DAMDFE em PDF. As notas já saem com os códigos de IBS e CBS da reforma tributária. Cobrança da oficina: boleto via Asaas, botão \"Faturar\" que emite a nota e gera o boleto de uma vez, e-mail automático quando a OS fica pronta e números da oficina no painel (OS em andamento, prontas sem cobrança, tempo médio de serviço). A home tem um caminhão 3D interativo (three.js, modelado no Blender) que vira foto no celular e em conexão lenta, além de SEO local com dados schema.org, sitemap e imagem de compartilhamento.",
     grandieselCuriosity: "As notas de remessa para conserto chegam sozinhas: a cada 15 minutos o site baixa da SEFAZ as notas emitidas contra a empresa, e todo XML gerado é validado contra os schemas XSD oficiais nos testes.",
+
+    // Projeto - Zero Click
+    zeroclickName: "Zero Click - IA para Normas da Empresa",
+    zeroclickTag: "2º lugar · Hackathon BBTS",
+    zeroclickDesc: "2º lugar no hackathon da BBTS (BB Tecnologia e Serviços), em novembro de 2026, feito em equipe. O Zero Click (Raiz IQ) é um copiloto que responde dúvidas sobre as normas internas da empresa, como férias, inovação e contratos, sempre citando o documento, o item e a versão. Eu cuidei do back-end: API em Python e FastAPI com busca filtrada pelo setor e pela habilitação de cada pessoa, calculadoras de prazos e alçadas, triagem dos arquivos enviados (sigilo e setor dono), trilha de auditoria no Neon Postgres e testes automatizados.",
+    zeroclickCuriosity: "A IA não faz conta: prazos e alçadas saem de calculadoras em código. Quando os documentos não cobrem a pergunta, ela avisa em vez de inventar uma resposta, e um banco de 33 perguntas com gabarito confere isso.",
+
+    // Projeto - Lunar Expedition
+    lunarName: "Lunar Expedition - Pouso na Lua em 3D",
+    lunarTag: "NASA Space Apps 2026",
+    lunarDesc: "App web feito para o NASA Space Apps Challenge 2026 que compara locais e datas de pouso na Lua. Em uma Lua 3D em tempo real, montada com dados da missão LRO da NASA, ele mostra onde o Sol e a Terra estão em relação ao horizonte real do terreno, as janelas de energia e comunicação dos próximos 30 dias, um mapa de iluminação em volta do local e rotas para o rover.",
+    lunarCuriosity: "Tudo roda no navegador, sem servidor: o horizonte do terreno é calculado em 720 direções, até 300 km de distância, e os resultados foram conferidos com o JPL Horizons, da NASA.",
+
+    // Projeto - LinkedIn Manager
+    linkedinName: "LinkedIn Manager",
+    linkedinTag: "IA & API Oficial",
+    linkedinDesc: "Painel pessoal para escrever, aprovar, agendar e publicar posts no LinkedIn usando só a API oficial. O Claude escreve o rascunho no meu tom de voz, eu edito e aprovo, e o GitHub Actions publica no horário marcado. Login com OAuth 2.0/OIDC, token criptografado e exportação e exclusão dos dados (LGPD).",
+    linkedinCuriosity: "Nada é publicado sem aprovação manual, e cada post é travado no banco antes do envio, então o mesmo post nunca sai duas vezes.",
 
     // Projeto - Use Bro
     usebroName: "Use Bro - Loja de Moda Masculina",
@@ -252,7 +292,7 @@ export const translations = {
     // Projeto - Glaydstone
     glaydstoneName: "Glaydstone Daniel Advocacia",
     glaydstoneTag: "Landing Page",
-    glaydstoneDesc: "Landing page de um escritório de advocacia trabalhista e previdenciária: áreas de atuação, vantagens, depoimentos e contato direto pelo WhatsApp, com animações em Framer Motion e cuidado com acessibilidade (respeita quem prefere menos movimento).",
+    glaydstoneDesc: "Landing page de um escritório de advocacia trabalhista e previdenciária: áreas de atuação, vantagens, depoimentos e contato direto pelo WhatsApp, com animações em Framer Motion e cuidado com acessibilidade (respeita quem prefere menos movimento). Tem também uma página só sobre BPC/LOAS para campanhas no Google Ads, com medição de conversão e política de privacidade.",
     glaydstoneCuriosity: "Os botões de contato têm um efeito próprio de revelação radial: ao passar o mouse, a cor se espalha a partir do centro, feito com o useAnimate do Framer Motion.",
 
     // Contact

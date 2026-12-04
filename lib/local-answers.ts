@@ -1,5 +1,5 @@
 import { LINKS } from "./links"
-import { PROJECTS, repoUrl } from "./projects"
+import { PROJECTS, repoLinks } from "./projects"
 import { SKILL_GROUPS, skillText } from "./skills"
 import { techLabel } from "./tech-icons"
 import { translations, type Language } from "./translations"
@@ -13,7 +13,7 @@ export function whoami(t: T) {
 
 export function listProjects(t: T, projects = PROJECTS) {
   return projects
-    .map((p) => `${p.icon} ${t[p.name]} [${t[p.tag]}]\n   ${p.tech.join(", ")} · ${repoUrl(p) ?? p.demo ?? t.privateCode}`)
+    .map((p) => `${p.icon} ${t[p.name]} [${t[p.tag]}]\n   ${p.tech.join(", ")} · ${repoLinks(p).map((r) => r.url).join(" · ") || p.demo || t.privateCode}`)
     .join("\n")
 }
 

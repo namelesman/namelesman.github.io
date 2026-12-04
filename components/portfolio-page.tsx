@@ -4,21 +4,21 @@ import { createPortal } from "react-dom";
 import { useLanguage } from "./language-provider";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { PROJECTS, GITHUB_USER, repoUrl } from "@/lib/projects";
+import { PROJECTS, repoLinks, repoPath } from "@/lib/projects";
 import { TechIcon } from "@/lib/tech-icons";
 import { OPEN_PROJECT_EVENT } from "@/lib/book";
 
-function ReadmeViewer({ repoName }: { repoName: string }) {
+function ReadmeViewer({ repo }: { repo: string }) {
   const [content, setContent] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     setLoading(true);
-    fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${repoName}/main/README.md`)
+    fetch(`https://raw.githubusercontent.com/${repo}/main/README.md`)
       .then((res) => {
         if (res.ok) return res.text();
         // Fallback para branch master caso não ache na main
-        return fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${repoName}/master/README.md`).then(r => {
+        return fetch(`https://raw.githubusercontent.com/${repo}/master/README.md`).then(r => {
           if (r.ok) return r.text();
           throw new Error("Não encontrado");
         });
@@ -31,7 +31,7 @@ function ReadmeViewer({ repoName }: { repoName: string }) {
         setContent("*README.md não encontrado para este repositório ou não existe.*");
         setLoading(false);
       });
-  }, [repoName]);
+  }, [repo]);
 
   if (loading) {
     return <div style={{ marginTop: "1.5rem", color: "var(--main-color)" }}>Carregando README.md...</div>;
@@ -68,6 +68,7 @@ export function PortfolioPage() {
   }, []);
 
   const activeProject = PROJECTS.find(p => p.id === selectedProject);
+  const activeRepo = activeProject && repoPath(activeProject);
 
   // Ao trocar de projeto, a janela volta para o topo
   useEffect(() => {
@@ -97,8 +98,8 @@ export function PortfolioPage() {
           <span style={{ fontStyle: "italic" }}>{t(activeProject.curiosity)}</span>
         </p>
 
-        {activeProject.repoName ? (
-          <ReadmeViewer repoName={activeProject.repoName} />
+        {activeRepo ? (
+          <ReadmeViewer repo={activeRepo} />
         ) : (
           <p className="popoverDesc" style={{ marginTop: "1rem", opacity: 0.8 }}>
             <i className="bx bx-lock-alt" /> {t("privateCode")}
@@ -118,16 +119,17 @@ export function PortfolioPage() {
         </div>
 
         <div className="popoverLinks">
-          {activeProject.repoName && (
+          {repoLinks(activeProject).map((repo) => (
             <a
-              href={repoUrl(activeProject) ?? undefined}
+              key={repo.url}
+              href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
             >
-              {t("sourceCode")}
+              {t(repo.label)}
             </a>
-          )}
+          ))}
           {activeProject.demo && (
             <a
               href={activeProject.demo}

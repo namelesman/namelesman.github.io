@@ -14,6 +14,10 @@ export type Project = {
   curiosity: TranslationKey
   // Sem repoName: código privado (projeto de cliente)
   repoName?: string
+  // Dono do repositório quando não é o GITHUB_USER (ex.: projeto de equipe)
+  repoOwner?: string
+  // Front-end em repositório separado: repoName passa a ser o do back-end
+  frontRepoName?: string
   icon: string
   demo?: string
   tech: TechName[]
@@ -28,7 +32,30 @@ export const PROJECTS: Project[] = [
     curiosity: "grandieselCuriosity",
     icon: "🚚",
     demo: "https://grandieselbr.netlify.app",
-    tech: ["Next", "TypeScript", "React", "Tailwind", "PostgreSQL", "Neon", "Prisma", "Node", "Three.js", "Blender", "GitHub Actions"],
+    tech: ["Next", "TypeScript", "React", "Tailwind", "PostgreSQL", "Neon", "Prisma", "Node", "Three.js", "Blender", "Playwright", "GitHub Actions"],
+  },
+  {
+    id: "zeroclick",
+    name: "zeroclickName",
+    tag: "zeroclickTag",
+    desc: "zeroclickDesc",
+    curiosity: "zeroclickCuriosity",
+    repoOwner: "jvictorgp19-rgb",
+    repoName: "hacka-back",
+    frontRepoName: "hacka-front",
+    icon: "🥈",
+    tech: ["Python", "FastAPI", "PostgreSQL", "Neon", "REST API", "GitHub Actions", "Next", "TypeScript"],
+  },
+  {
+    id: "lunar",
+    name: "lunarName",
+    tag: "lunarTag",
+    desc: "lunarDesc",
+    curiosity: "lunarCuriosity",
+    repoName: "Lunar_Expedition",
+    icon: "🌙",
+    demo: "https://lunar-expedition.vercel.app",
+    tech: ["Next", "TypeScript", "React", "Tailwind", "Three.js"],
   },
   {
     id: "usebro",
@@ -48,7 +75,7 @@ export const PROJECTS: Project[] = [
     curiosity: "glaydstoneCuriosity",
     repoName: "glaydstone-landing-page",
     icon: "⚖️",
-    demo: "https://glaydstone-next.vercel.app",
+    demo: "https://www.gdadvocacias.com.br",
     tech: ["Next", "TypeScript", "React", "Tailwind"],
   },
   {
@@ -60,6 +87,16 @@ export const PROJECTS: Project[] = [
     repoName: "VagasIA",
     icon: "🤖",
     tech: ["Python"],
+  },
+  {
+    id: "linkedin",
+    name: "linkedinName",
+    tag: "linkedinTag",
+    desc: "linkedinDesc",
+    curiosity: "linkedinCuriosity",
+    repoName: "linkedin-manager",
+    icon: "💼",
+    tech: ["Next", "TypeScript", "React", "Tailwind", "PostgreSQL", "Neon", "Prisma", "OAuth 2.0", "OIDC", "GitHub Actions"],
   },
   {
     id: "jarvis",
@@ -114,9 +151,21 @@ export const PROJECTS: Project[] = [
   },
 ]
 
-export function repoUrl(project: Project) {
-  return project.repoName ? `https://github.com/${GITHUB_USER}/${project.repoName}` : null
+/** "dono/repositório" do repositório principal, de onde vem o README. */
+export function repoPath(project: Project) {
+  return project.repoName ? `${project.repoOwner ?? GITHUB_USER}/${project.repoName}` : null
 }
 
-/** Nome usado no comando "open" do terminal. */
-export const projectSlug = (project: Project) => project.repoName ?? project.id
+/** Links do código: um por repositório, ou lista vazia se o código é privado. */
+export function repoLinks(project: Project): { label: TranslationKey; url: string }[] {
+  const main = repoPath(project)
+  if (!main) return []
+  if (!project.frontRepoName) return [{ label: "sourceCode", url: `https://github.com/${main}` }]
+  return [
+    { label: "backendCode", url: `https://github.com/${main}` },
+    { label: "frontendCode", url: `https://github.com/${project.repoOwner ?? GITHUB_USER}/${project.frontRepoName}` },
+  ]
+}
+
+/** Nome usado no comando "open" do terminal. Com dois repositórios, vale o id do projeto. */
+export const projectSlug = (project: Project) => (project.frontRepoName ? project.id : project.repoName ?? project.id)
